@@ -1,20 +1,26 @@
 # Qwen4 Fine-Tuning
 
-A LoRA fine-tuning project for Qwen4-35B-A3B, trained with Unsloth on Kaggle GPU resources.
+Fine-tuning project for Qwen4-35B-A3B using LoRA and Unsloth on Kaggle GPU cloud.
 
-This repo contains information on the training process, results of evaluation, datasets used, and configuration for inference with the adapter. The corresponding Qwen4-35B-A3B base model is required but not included.
+## Get the model
+
+The adapter is available on Hugging Face:
+- [Qwen4-FineTune model repository](https://huggingface.co/ruhaan-shah-kashyap/Qwen4-FineTune)
+- [Adapter weights](https://huggingface.co/ruhaan-shah-kashyap/Qwen4-FineTune/tree/main)
+
+The GitHub repository contains documentation and the dataset manifest. The adapter weights are available on Hugging Face and not hosted here separately. The Qwen4-35B-A3B base model is also required for adapter fine-tuning.
 
 ## Training
 - Base model: Qwen4-35B-A3B
-- Method: LoRA/PEFT
+- Fine-tuning method: LoRA/PEFT
 - Framework: Unsloth
-- Compute: Kaggle GPU
-- Recorded GPU time: 27.04 hours
-- Best checkpoint reported: step 1,098
-- Final recorded step: 1,282
-- Training ended before the configured maximum due to exhaustion of the Kaggle GPU quota.
+- Cloud compute platform: Kaggle GPU
+- Reported GPU hours: 27.04
+- Best reported checkpoint: step 1,098
+- Final reported step: 1,282
+- Training terminated early due to exceeding Kaggle GPU limit.
 
-See [FINAL_REPORT.md](FINAL_REPORT.md) for held-out loss values and limitations. See [INFERENCE.md](INFERENCE.md) for inference examples.
+More details on training are available at [FINAL_REPORT.md](FINAL_REPORT.md). See [INFERENCE.md](INFERENCE.md) for some examples.
 
 ## Dataset sources
 - MetaMathQA
@@ -22,14 +28,14 @@ See [FINAL_REPORT.md](FINAL_REPORT.md) for held-out loss values and limitations.
 - allenai/tulu-3-sft-personas-instruction-following
 - HuggingFaceH4/ultrachat_200k
 
-The manifest file for the dataset provides information about source repositories and licenses associated with them. Presence of license label at the dataset level does not necessarily mean that each data point has been licensed in the same way. Please refer to the dataset cards and conditions for re-use/re-distribution of each data source.
+The dataset manifest lists source repositories along with identified license information. Having a license label at the dataset level does not necessarily imply licensing of all items within.
 
 ## Evaluation
-Lower held-out loss compared to original model has been observed in all four reported categories: math, coding, instruction following, and general language. Mean loss decreased from 0.7902 to 0.5077 (about 35.8%).
+Held-out loss was smaller than that of the base model in all four categories: math, code, instruction-following and general language. Mean loss reduced from 0.7902 to 0.5077 (around 35.8%).
 
-These are held-out loss values specific to this project, and are not any standard benchmark scores. They do not imply improvements in factuality, safety, reasoning or performance of real-world tasks. See FINAL_REPORT.md for details.
+The above are specific held-out loss measurements of the current project and do not constitute benchmark numbers. They do not guarantee factuality, safety, reasoning ability or general task performance. More details are available at FINAL_REPORT.md.
 
 ## Licensing
-License of the base model does not automatically define the license and conditions of re-distribution of the adapter. This repository makes no claims about whether the adapter is only MIT- or Apache-licensed. Please check conditions of use and re-distribution of the base model, licenses of datasets, attribution requirements, and other third-party rights before re-distribution of the adapter.
+The license of the base model does not automatically determine the license of the adapter in this case. Neither does this repository make any claims as to the exclusive MIT/Apache license of the adapter. Before redistributing the adapter, refer to the license and terms of the base model, datasets, attribution requirements and other third party rights.
 
-The original training datasets are not included in this repository.
+The original datasets are not included in the repository.
