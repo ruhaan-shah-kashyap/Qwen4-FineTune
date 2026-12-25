@@ -1,41 +1,48 @@
 # Qwen4 Fine-Tuning
 
-Fine-tuning project for Qwen4-35B-A3B using LoRA and Unsloth on Kaggle GPU cloud.
+This project fine-tunes Qwen4-35B-A3B using LoRA, PEFT, and Unsloth on Kaggle GPU cloud.
 
 ## Get the model
 
-The adapter is available on Hugging Face:
-- [Qwen4-FineTune model repository](https://huggingface.co/ruhaan-shah-kashyap/Qwen4-FineTune)
-- [Adapter weights](https://huggingface.co/ruhaan-shah-kashyap/Qwen4-FineTune/tree/main)
+The adapter is hosted on Hugging Face:
 
-The GitHub repository contains documentation and the dataset manifest. The adapter weights are available on Hugging Face and not hosted here separately. The Qwen4-35B-A3B base model is also required for adapter fine-tuning.
+- [Model repository](https://huggingface.co/ruhaan-shah-kashyap/Qwen4-FineTune)
+- [Adapter files](https://huggingface.co/ruhaan-shah-kashyap/Qwen4-FineTune/tree/main)
 
-## Training
-- Base model: Qwen4-35B-A3B
-- Fine-tuning method: LoRA/PEFT
-- Framework: Unsloth
-- Cloud compute platform: Kaggle GPU
-- Reported GPU hours: 27.04
-- Best reported checkpoint: step 1,098
-- Final reported step: 1,282
-- Training terminated early due to exceeding Kaggle GPU limit.
+This GitHub repository contains project documentation and the dataset manifest. The adapter weights are on Hugging Face, not stored here. You also need a compatible Qwen4-35B-A3B base model to use the adapter.
 
-More details on training are available at [FINAL_REPORT.md](FINAL_REPORT.md). See [INFERENCE.md](INFERENCE.md) for some examples.
+## Training run
+
+- **Base model:** Qwen4-35B-A3B
+- **Method:** LoRA/PEFT
+- **Framework:** Unsloth
+- **Compute:** Kaggle GPU
+- **Reported GPU time:** 27.04 hours
+- **Best checkpoint reported by the run:** step 1,098
+- **Final recorded step:** 1,282
+- **Why training stopped:** The Kaggle GPU quota was reached before the configured training schedule finished.
+
+See [FINAL_REPORT.md](FINAL_REPORT.md) for more details and [INFERENCE.md](INFERENCE.md) for example inference instructions.
 
 ## Dataset sources
+
+The training manifest lists these sources:
+
 - MetaMathQA
 - Magicoder OSS-Instruct-75K
 - allenai/tulu-3-sft-personas-instruction-following
 - HuggingFaceH4/ultrachat_200k
 
-The dataset manifest lists source repositories along with identified license information. Having a license label at the dataset level does not necessarily imply licensing of all items within.
+The manifest records the source repositories and their declared license information. A license label at the dataset level does not automatically establish the rights for every item in that dataset or for a model trained on it.
 
 ## Evaluation
-Held-out loss was smaller than that of the base model in all four categories: math, code, instruction-following and general language. Mean loss reduced from 0.7902 to 0.5077 (around 35.8%).
 
-The above are specific held-out loss measurements of the current project and do not constitute benchmark numbers. They do not guarantee factuality, safety, reasoning ability or general task performance. More details are available at FINAL_REPORT.md.
+Held-out token-level loss was lower after fine-tuning in all four evaluated categories: math, coding, instruction-following, and general language. The mean loss changed from 0.7902 to 0.5077 (about a 35.8% decrease).
+
+These are measurements from this project's held-out test set, not standardized benchmark scores. They do not prove general improvements in reasoning, factual accuracy, safety, or real-world performance. See [FINAL_REPORT.md](FINAL_REPORT.md) for the evaluation details.
 
 ## Licensing
-The license of the base model does not automatically determine the license of the adapter in this case. Neither does this repository make any claims as to the exclusive MIT/Apache license of the adapter. Before redistributing the adapter, refer to the license and terms of the base model, datasets, attribution requirements and other third party rights.
 
-The original datasets are not included in the repository.
+The base model's license does not automatically determine the license of this adapter. This repository does not claim that the adapter is exclusively MIT- or Apache-licensed. Before redistributing it, review the base-model terms, dataset licenses, attribution requirements, and other third-party rights.
+
+The original datasets are not included in this repository.
