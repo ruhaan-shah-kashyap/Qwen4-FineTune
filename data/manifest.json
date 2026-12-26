@@ -1,0 +1,35 @@
+{
+  "project": "Qwen4-FineTune",
+  "base_model": {
+    "id": "Qwen/Qwen4-35B-A3B",
+    "license": "Apache-2.0",
+    "note": "Base model weights are not included in this repository. Verify the upstream model card and license before use."
+  },
+  "datasets": [
+    {
+      "name": "MetaMathQA",
+      "repository": "meta-math/MetaMathQA",
+      "declared_license": "MIT"
+    },
+    {
+      "name": "Magicoder OSS-Instruct-75K",
+      "repository": "ise-uiuc/Magicoder-OSS-Instruct-75K",
+      "declared_license": "MIT"
+    },
+    {
+      "name": "Tulu 3 SFT Personas Instruction Following",
+      "repository": "allenai/tulu-3-sft-personas-instruction-following",
+      "declared_license": "ODC-BY-1.0"
+    },
+    {
+      "name": "UltraChat 200K",
+      "repository": "HuggingFaceH4/ultrachat_200k",
+      "declared_license": "MIT"
+    }
+  ],
+  "notes": [
+    "License values reflect the metadata identified for the listed source repositories and are not a legal determination covering every underlying item or third-party contribution.",
+    "Review upstream dataset cards, source-data terms, and attribution requirements before reuse or redistribution.",
+    "The original training datasets are not included in this repository."
+  ]
+}
