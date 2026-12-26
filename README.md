@@ -19,7 +19,7 @@ This GitHub repository contains project documentation and the dataset manifest. 
 - **Compute:** Kaggle GPU
 - **Reported GPU time:** 27.04 hours
 - **Best checkpoint reported by the run:** step 1,098
-- **Final recorded step:** 1,282
+- **Final recorded step:** 1282
 - **Why training stopped:** The Kaggle GPU quota was reached before the configured training schedule finished.
 
 See [FINAL_REPORT.md](FINAL_REPORT.md) for more details and [INFERENCE.md](INFERENCE.md) for example inference instructions.
